@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoMO — Community Hub</title>
+  <script>
+    (function () {
+      try {
+        var dark = localStorage.getItem("nomo_theme") === "dark";
+        var con = localStorage.getItem("nomo_contrast") === "1";
+        var fs = localStorage.getItem("nomo_fsize");
+        if (fs) document.documentElement.style.fontSize = fs + "px";
+        document.documentElement.dataset.nomoDark = dark ? "1" : "0";
+        document.documentElement.dataset.nomoContrast = con ? "1" : "0";
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+  <img id="bg-stars-light" class="star-layer" src="Assets/Illustrations/Light mode backrgound with stars.jpeg" alt="" aria-hidden="true" onerror="this.style.display='none'">
+  <img id="bg-stars-dark" class="star-layer" src="Assets/Illustrations/Dark mode background with stars.jpeg" alt="" aria-hidden="true" onerror="this.style.display='none'">
+
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="header-left-group">
+            <button id="menu-toggle" class="icon-button" type="button" aria-label="Open menu" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <a id="site-logo" href="index.html" class="logo" aria-label="NoMO Home">
+              <img id="logo-light" src="Assets/Logos/nomo.lightmode logo.jpg" alt="NoMO Logo" onerror="this.style.display='none'">
+              <img id="logo-dark" src="Assets/Logos/nomo.darkmode logo.jpg" alt="NoMO Dark Logo" onerror="this.style.display='none'">
+            </a>
+          </div>
+
+          <div class="header-center-col">
+            <div class="header-search-row">
+              <div class="header-search">
+                <input id="header-query" type="search" placeholder="Start searching..." autocomplete="off">
+                <svg class="search-icon-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <div id="search-results" class="search-results" hidden></div>
+              </div>
+              <div class="account-hover-wrap">
+                <button id="account-toggle" class="icon-button account-link" type="button" aria-label="Account" aria-expanded="false" aria-controls="account-hover-card">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <circle cx="12" cy="9.5" r="3"></circle>
+                    <path d="M6.8 18.8a6.8 6.8 0 0 1 10.4 0"></path>
+                  </svg>
+                </button>
+                <div id="account-hover-card" class="account-hover-card" hidden></div>
+              </div>
+            </div>
+            <nav class="main-nav" aria-label="Primary navigation">
+              <a href="index.html">HOME</a>
+              <div class="nav-dd">
+                <button type="button" class="nav-dd-btn" aria-expanded="false">GAMES <span class="nav-caret">▾</span></button>
+                <div class="nav-dd-menu" hidden>
+                  <a href="games.html">Browse all games</a>
+                  <a href="games.html#category-list">Game categories</a>
+                  <a href="games.html?sort=played">Popular games</a>
+                  <a href="account.html?panel=favourites">Game favourites</a>
+                </div>
+              </div>
+              <div class="nav-dd">
+                <button type="button" class="nav-dd-btn active" aria-expanded="false">COMMUNITY <span class="nav-caret">▾</span></button>
+                <div class="nav-dd-menu" hidden>
+                  <a href="community.html">Community overview</a>
+                  <a href="community.html?open=request">Request a game</a>
+                  <a href="community.html#reviews">Latest reviews</a>
+                  <a href="account.html?panel=favourites">Player favourites</a>
+                </div>
+              </div>
+              <div class="nav-dd">
+                <button type="button" class="nav-dd-btn" aria-expanded="false">ACCOUNT <span class="nav-caret">▾</span></button>
+                <div class="nav-dd-menu" hidden>
+                  <a href="account.html">Account overview</a>
+                  <a href="account.html">Sign in / Register</a>
+                  <a href="account.html?panel=profile">Profile options</a>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <div id="site-menu" class="mobile-nav" hidden>
+        <div class="mobile-nav-group">
+          <button type="button" class="nav-acc-btn" aria-expanded="false">HOME <span class="nav-caret">▾</span></button>
+          <div class="nav-acc-panel" hidden>
+            <a href="index.html">Home overview</a>
+            <a href="index.html#popular-grid">Popular games</a>
+            <a href="index.html#spotlight-section">Community spotlight</a>
+          </div>
+        </div>
+        <div class="mobile-nav-group">
+          <button type="button" class="nav-acc-btn" aria-expanded="false">GAMES <span class="nav-caret">▾</span></button>
+          <div class="nav-acc-panel" hidden>
+            <a href="games.html">Browse all games</a>
+            <a href="games.html#category-list">Game categories</a>
+            <a href="games.html?sort=played">Popular games</a>
+            <a href="account.html?panel=favourites">Game favourites</a>
+          </div>
+        </div>
+        <div class="mobile-nav-group">
+          <button type="button" class="nav-acc-btn" aria-expanded="true">COMMUNITY <span class="nav-caret">▾</span></button>
+          <div class="nav-acc-panel">
+            <a href="community.html">Community overview</a>
+            <a href="community.html?open=request">Request a game</a>
+            <a href="community.html#reviews">Latest reviews</a>
+            <a href="account.html?panel=favourites">Player favourites</a>
+          </div>
+        </div>
+        <div class="mobile-nav-group">
+          <button type="button" class="nav-acc-btn" aria-expanded="false">ACCOUNT <span class="nav-caret">▾</span></button>
+          <div class="nav-acc-panel" hidden>
+            <a href="account.html">Account overview</a>
+            <a href="account.html">Sign in / Register</a>
+            <a href="account.html?panel=profile">Profile options</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap page">
+      <section class="section-banner community-banner">
+        <div>
+          <h1 id="community-title">COMMUNITY HUB</h1>
+          <p class="banner-subtitle-clean">Share, request and discuss retro games with other users</p>
+        </div>
+        <svg class="banner-icon-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+      </section>
+
+      <div class="community-actions community-hub-tiles">
+        <button class="action-tile tile-blue" type="button" data-dialog="request">
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+          <span class="tile-stacked-text">
+            <b>REQUEST GAMES</b>
+            <small>Suggest a retro game for us to add</small>
+          </span>
+        </button>
+        <button class="action-tile tile-yellow" type="button" data-dialog="review">
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span class="tile-stacked-text">
+            <b>Write a review</b>
+            <small>Share your opinions and review games</small>
+          </span>
+        </button>
+        <button class="action-tile tile-cyan" type="button" data-dialog="about">
+          <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span class="tile-stacked-text">
+            <b>About Our Online Community</b>
+            <small>Learn more about our community</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="community-layout">
+        <div class="panel faq-panel">
+          <h2>FAQs</h2>
+          <details>
+            <summary>How do I request a game?</summary>
+            <p>Select “Request Games”, choose a specific retro title with where it's from or request a genre.</p>
+          </details>
+          <details>
+            <summary>How do I play these games?</summary>
+            <p>Select a game's Play button to see its guide and suggested controls.</p>
+          </details>
+          <details>
+            <summary>Is an account required?</summary>
+            <p>No. You can browse guides, search games, and send requests as a guest or registered member.</p>
+          </details>
+          <details>
+            <summary>How do favourites work?</summary>
+            <p>Select a heart to save a game. Find your saved games inside My Account → Favourites.</p>
+          </details>
+          <div id="more-faqs" hidden>
+            <details>
+              <summary>Can I rate games out of 5 stars?</summary>
+              <p>Yes. Open Write a Review, choose a game from the dropdown, and pick 1 to 5 stars.</p>
+            </details>
+            <details>
+              <summary>Can I reply or react to reviews?</summary>
+              <p>Yes. Every review shows who wrote it plus like, dislike, reply, and report buttons.</p>
+            </details>
+          </div>
+          <div class="faq-btn-row">
+            <button id="faq-more" class="btn comm-more-btn small" type="button" aria-expanded="false" aria-controls="more-faqs">View more</button>
+            <button id="request-question-btn" class="btn cyan small" type="button" data-dialog="question">Request a question</button>
+          </div>
+        </div>
+
+        <div id="reviews" class="panel review-panel">
+          <h2>LATEST REVIEWS</h2>
+          <div id="reviews-main-list" class="review-preview"></div>
+          <div id="more-reviews" class="review-preview extra-reviews" hidden></div>
+          <div class="review-actions-layout">
+            <div class="review-right-btn">
+              <button id="reviews-more" class="btn comm-more-btn small" type="button" aria-expanded="false" aria-controls="more-reviews">View more</button>
+            </div>
+            <div class="review-center-btn">
+              <button class="btn purple small" type="button" data-dialog="review">Write a review</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-panels">
+          <button class="side-panel tile-purple" type="button" data-dialog="guidelines">
+            <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <span class="tile-stacked-text">
+              <b>Community Guidelines</b>
+              <small>Read our rules</small>
+            </span>
+          </button>
+          <button class="side-panel tile-cyan" type="button" data-dialog="support">
+            <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            <span class="tile-stacked-text">
+              <b>Contact / Support</b>
+              <small>Get in touch</small>
+            </span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span class="footer-brand-text">© NoMO · Replay the classics</span>
+        <div class="footer-links">
+          <button id="access-open" class="footer-link-btn" type="button" aria-expanded="false">ACCESSIBILITY ▾</button>
+          <button class="footer-link-btn" type="button" data-dialog="resources">ONLINE RETRO SITES</button>
+          <button class="footer-link-btn" type="button" data-dialog="privacy">PRIVACY POLICY</button>
+          <button class="footer-link-btn" type="button" data-dialog="terms">TERMS AND CONDITIONS</button>
+          <button class="footer-link-btn" type="button" data-dialog="legal">LEGAL INFORMATION</button>
+        </div>
+      </div>
+      <div id="access-panel" class="access-panel" hidden>
+        <h2>ACCESSIBILITY</h2>
+        <div class="setting-row">
+          <span>Appearance</span>
+          <span>
+            <button id="light-mode" type="button" class="access-btn active">Light</button>
+            <button id="dark-mode" type="button" class="access-btn">Dark</button>
+          </span>
+        </div>
+        <div class="setting-row">
+          <span>Text size</span>
+          <span>
+            <button id="text-smaller" type="button" class="access-btn">A−</button>
+            <button id="text-larger" type="button" class="access-btn">A+</button>
+          </span>
+        </div>
+        <div class="setting-row">
+          <span>High contrast</span>
+          <button id="contrast-toggle" type="button" class="access-btn">Off</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="dialog-backdrop" class="dialog-backdrop" hidden>
+    <div id="dialog" class="dialog" role="dialog" aria-modal="true" tabindex="-1">
+      <button id="dialog-close" class="dialog-close" type="button" aria-label="Close dialog">✕</button>
+      <div id="dialog-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

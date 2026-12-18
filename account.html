@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoMO — My Account</title>
+  <script>
+    (function () {
+      try {
+        var dark = localStorage.getItem("nomo_theme") === "dark";
+        var con = localStorage.getItem("nomo_contrast") === "1";
+        var fs = localStorage.getItem("nomo_fsize");
+        if (fs) document.documentElement.style.fontSize = fs + "px";
+        document.documentElement.dataset.nomoDark = dark ? "1" : "0";
+        document.documentElement.dataset.nomoContrast = con ? "1" : "0";
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+  <img id="bg-stars-light" class="star-layer" src="Assets/Illustrations/Light mode backrgound with stars.jpeg" alt="" aria-hidden="true" onerror="this.style.display='none'">
+  <img id="bg-stars-dark" class="star-layer" src="Assets/Illustrations/Dark mode background with stars.jpeg" alt="" aria-hidden="true" onerror="this.style.display='none'">
+
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="header-left-group">
+            <button id="menu-toggle" class="icon-button" type="button" aria-label="Open menu" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+              </svg>
+            </button>
+            <a id="site-logo" href="index.html" class="logo" aria-label="NoMO Home">
+              <img id="logo-light" src="Assets/Logos/nomo.lightmode logo.jpg" alt="NoMO Logo" onerror="this.style.display='none'">
+              <img id="logo-dark" src="Assets/Logos/nomo.darkmode logo.jpg" alt="NoMO Dark Logo" onerror="this.style.display='none'">
+            </a>
+          </div>
+
+          <div class="header-center-col">
+            <div class="header-search-row">
+              <div class="header-search">
+                <input id="header-query" type="search" placeholder="Start searching..." autocomplete="off">
+                <svg class="search-icon-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <div id="search-results" class="search-results" hidden></div>
+              </div>
+              <div class="account-hover-wrap">
+                <button id="account-toggle" class="icon-button account-link" type="button" aria-label="Account" aria-expanded="false" aria-controls="account-hover-card">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <circle cx="12" cy="9.5" r="3"></circle>
+                    <path d="M6.8 18.8a6.8 6.8 0 0 1 10.4 0"></path>
+                  </svg>
+                </button>
+                <div id="account-hover-card" class="account-hover-card" hidden></div>
+              </div>
+            </div>
+            <nav class="main-nav" aria-label="Primary navigation">
+              <a href="index.html">HOME</a>
+              <div class="nav-dd">
+                <button type="button" class="nav-dd-btn" aria-expanded="false">GAMES <span class="nav-caret">▾</span></button>
+                <div class="nav-dd-menu" hidden>
+                  <a href="games.html">Browse all games</a>
+                  <a href="games.html#category-list">Game categories</a>
+                  <a href="games.html?sort=played">Popular games</a>
+                  <a href="account.html?panel=favourites">Game favourites</a>
+                </div>
+              </div>
+              <div class="nav-dd">
+                <button type="button" class="nav-dd-btn" aria-expanded="false">COMMUNITY <span class="nav-caret">▾</span></button>
+                <div class="nav-dd-menu" hidden>
+                  <a href="community.html">Community overview</a>
+                  <a href="community.html?open=request">Request a game</a>
+                  <a href="community.html#reviews">Latest reviews</a>
+                  <a href="account.html?panel=favourites">Player favourites</a>
+                </div>
+              </div>
+              <div class="nav-dd">
+                <button type="button" class="nav-dd-btn active" aria-expanded="false">ACCOUNT <span class="nav-caret">▾</span></button>
+                <div class="nav-dd-menu" hidden>
+                  <a href="account.html">Account overview</a>
+                  <a href="account.html">Sign in / Register</a>
+                  <a href="account.html?panel=profile">Profile options</a>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <div id="site-menu" class="mobile-nav" hidden>
+        <div class="mobile-nav-group">
+          <button type="button" class="nav-acc-btn" aria-expanded="false">HOME <span class="nav-caret">▾</span></button>
+          <div class="nav-acc-panel" hidden>
+            <a href="index.html">Home overview</a>
+            <a href="index.html#popular-grid">Popular games</a>
+            <a href="index.html#spotlight-section">Community spotlight</a>
+          </div>
+        </div>
+        <div class="mobile-nav-group">
+          <button type="button" class="nav-acc-btn" aria-expanded="false">GAMES <span class="nav-caret">▾</span></button>
+          <div class="nav-acc-panel" hidden>
+            <a href="games.html">Browse all games</a>
+            <a href="games.html#category-list">Game categories</a>
+            <a href="games.html?sort=played">Popular games</a>
+            <a href="account.html?panel=favourites">Game favourites</a>
+          </div>
+        </div>
+        <div class="mobile-nav-group">
+          <button type="button" class="nav-acc-btn" aria-expanded="false">COMMUNITY <span class="nav-caret">▾</span></button>
+          <div class="nav-acc-panel" hidden>
+            <a href="community.html">Community overview</a>
+            <a href="community.html?open=request">Request a game</a>
+            <a href="community.html#reviews">Latest reviews</a>
+            <a href="account.html?panel=favourites">Player favourites</a>
+          </div>
+        </div>
+        <div class="mobile-nav-group">
+          <button type="button" class="nav-acc-btn" aria-expanded="true">ACCOUNT <span class="nav-caret">▾</span></button>
+          <div class="nav-acc-panel">
+            <a href="account.html">Account overview</a>
+            <a href="account.html">Sign in / Register</a>
+            <a href="account.html?panel=profile">Profile options</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap page">
+      <section class="section-banner account-banner">
+        <div>
+          <h1 id="account-title">MY ACCOUNT</h1>
+          <p class="banner-subtitle-clean">Log in, register and manage your details</p>
+        </div>
+        <svg class="banner-icon-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <circle cx="12" cy="10" r="3"></circle>
+          <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path>
+        </svg>
+      </section>
+
+      <div class="account-grid-layout">
+        <section class="auth-box">
+          <div id="auth-session-bar" class="auth-session-bar" hidden></div>
+
+          <div class="auth-tabs-row">
+            <button id="tab-login" class="auth-tab-btn active" type="button">LOGIN</button>
+            <button id="tab-register" class="auth-tab-btn" type="button">REGISTER</button>
+          </div>
+
+          <p id="auth-msg" class="auth-msg" hidden></p>
+
+          <form id="login-form" class="auth-form">
+            <label for="acc-user">Username or Email</label>
+            <input id="acc-user" type="text" placeholder="Enter username or email..." required>
+
+            <label for="acc-pass">Password</label>
+            <input id="acc-pass" type="password" placeholder="Enter password..." required>
+
+            <div class="auth-options-row">
+              <label class="remember-label"><input type="checkbox" id="remember-check"> Remember me</label>
+              <a href="#" class="forgot-link" id="forgot-pass-btn">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn cyan auth-submit-btn">Log In</button>
+          </form>
+
+          <form id="register-form" class="auth-form" hidden>
+            <label for="reg-user">Username</label>
+            <input id="reg-user" type="text" placeholder="Choose a username..." required>
+
+            <label for="reg-email">Email Address</label>
+            <input id="reg-email" type="email" placeholder="Enter your email..." required>
+
+            <label for="reg-pass">Create Password</label>
+            <input id="reg-pass" type="password" placeholder="Create a password..." required>
+
+            <button type="submit" class="btn cyan auth-submit-btn">Register</button>
+          </form>
+
+          <div class="account-perks-notice">
+            <b>Why create an account?</b>
+            <p>Save favourite games across devices, submit community reviews, and get notified when new classic titles launch.</p>
+          </div>
+        </section>
+
+        <div class="account-actions-col">
+          <button class="account-large-tile tile-purple" type="button" data-account-panel="profile">
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="10" r="3"></circle><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path></svg>
+            <span class="tile-stacked-text">
+              <b>Your Profile</b>
+              <small>Explore your personal player space</small>
+            </span>
+          </button>
+
+          <button class="account-large-tile tile-yellow" type="button" data-account-panel="favourites">
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            <span class="tile-stacked-text">
+              <b>Favourites / Saved Games</b>
+              <small>Games you liked this visit</small>
+            </span>
+          </button>
+
+          <button class="account-large-tile tile-cyan" type="button" data-account-panel="settings">
+            <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span class="tile-stacked-text">
+              <b>Account Settings</b>
+              <small>Display and accessibility preferences</small>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div id="account-detail" class="panel account-detail" hidden aria-live="polite"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span class="footer-brand-text">© NoMO · Replay the classics</span>
+        <div class="footer-links">
+          <button id="access-open" class="footer-link-btn" type="button" aria-expanded="false">ACCESSIBILITY ▾</button>
+          <button class="footer-link-btn" type="button" data-dialog="resources">ONLINE RETRO SITES</button>
+          <button class="footer-link-btn" type="button" data-dialog="privacy">PRIVACY POLICY</button>
+          <button class="footer-link-btn" type="button" data-dialog="terms">TERMS AND CONDITIONS</button>
+          <button class="footer-link-btn" type="button" data-dialog="legal">LEGAL INFORMATION</button>
+        </div>
+      </div>
+      <div id="access-panel" class="access-panel" hidden>
+        <h2>ACCESSIBILITY</h2>
+        <div class="setting-row">
+          <span>Appearance</span>
+          <span>
+            <button id="light-mode" type="button" class="access-btn active">Light</button>
+            <button id="dark-mode" type="button" class="access-btn">Dark</button>
+          </span>
+        </div>
+        <div class="setting-row">
+          <span>Text size</span>
+          <span>
+            <button id="text-smaller" type="button" class="access-btn">A−</button>
+            <button id="text-larger" type="button" class="access-btn">A+</button>
+          </span>
+        </div>
+        <div class="setting-row">
+          <span>High contrast</span>
+          <button id="contrast-toggle" type="button" class="access-btn">Off</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="dialog-backdrop" class="dialog-backdrop" hidden>
+    <div id="dialog" class="dialog" role="dialog" aria-modal="true" tabindex="-1">
+      <button id="dialog-close" class="dialog-close" type="button" aria-label="Close dialog">✕</button>
+      <div id="dialog-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
